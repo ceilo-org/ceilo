@@ -34,6 +34,8 @@ func TestWriteConcatenatesArgumentsAndArrayTable(t *testing.T) {
 
 	if err := v.Do(`
 		local io = require("@std/io")
+		io.write("Hello ")
+		io.write("World\n")
 		io.write("hello", " ", 42, {"!", "?"})
 		io.write({" array", " table"})
 	`); err != nil {
@@ -50,7 +52,7 @@ func TestWriteConcatenatesArgumentsAndArrayTable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := "hello\t \t42\t!\t?\t array\t table\t"; string(got) != want {
+	if want := "Hello World\nhello 42!? array table"; string(got) != want {
 		t.Errorf("write output = %q, want %q", got, want)
 	}
 }
