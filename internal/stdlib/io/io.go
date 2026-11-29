@@ -33,7 +33,7 @@ func appendValue(output *strings.Builder, value any) error {
 		}
 		return nil
 	}
-	_, err := fmt.Fprintf(output, "%v\t", value)
+	_, err := fmt.Fprint(output, value)
 	return err
 }
 
