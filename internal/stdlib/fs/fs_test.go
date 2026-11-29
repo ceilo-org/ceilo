@@ -134,7 +134,7 @@ func TestModuleFileAndDirectoryOperations(t *testing.T) {
 }
 
 func TestTypedefCompiles(t *testing.T) {
-	content, err := os.ReadFile(filepath.Join("..", "..", "..", "typedefs", "std", "fs.luau"))
+	content, err := os.ReadFile(filepath.Join("..", "..", "new", "definitions", ".ceilo", "typedefs", "std", "fs.luau"))
 	if err != nil {
 		t.Fatal(err)
 	}
