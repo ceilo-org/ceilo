@@ -1,0 +1,12 @@
+changelog:
+  categories:
+    - title: Breaking Changes
+      labels: [Breaking Change]
+    - title: Features
+      labels: [Feature]
+    - title: Hotfixes
+      labels: [Hotfix]
+    - title: Fixes
+      labels: [Fix]
+    - title: Other Changes
+      labels: ["*"]
