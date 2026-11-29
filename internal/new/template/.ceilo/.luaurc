@@ -1,0 +1,6 @@
+{
+    "aliases": {
+        "std": "~/.ceilo/@VERSION@/typedefs/std",
+        "ceilo": "~/.ceilo/@VERSION@/typedefs/ceilo"
+    }
+}

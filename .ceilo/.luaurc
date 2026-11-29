@@ -1,6 +1,0 @@
-{
-    "aliases": {
-        "std": "../typedefs/std",
-        "ceilo": "../typedefs/ceilo"
-    }
-}
