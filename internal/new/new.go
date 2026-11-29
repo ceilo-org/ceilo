@@ -60,7 +60,21 @@ func New(env Env, projectName string) error {
 		return err
 	}
 	if len(entries) > 0 {
-		return fmt.Errorf("project directory %q is not empty", projectName)
+		names := make(map[string]bool, len(entries))
+		for _, entry := range entries {
+			names[entry.Name()] = true
+		}
+
+		if names["rokit.toml"] && names["ember.toml"] {
+			return fmt.Errorf("project directory %q cannot contain both rokit.toml and ember.toml", projectName)
+		}
+
+		isRokitProject := len(entries) == 1 && names["rokit.toml"]
+		isEmberProject := len(entries) == 3 &&
+			names["ember.toml"] && names["ember.lock"] && names[".gitignore"]
+		if !isRokitProject && !isEmberProject {
+			return fmt.Errorf("project directory %q is not empty", projectName)
+		}
 	}
 
 	templateSubFS, err := fs.Sub(templateFS, "template")
