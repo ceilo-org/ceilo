@@ -15,6 +15,7 @@ func TestNewCreatesProjectAndVersionedTypedefs(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	previousDir, err := os.Getwd()
 	if err != nil {
 		t.Fatal(err)
@@ -85,6 +86,7 @@ func TestNewUsesCurrentDirectoryForDot(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	previousDir, err := os.Getwd()
 	if err != nil {
 		t.Fatal(err)
@@ -117,6 +119,7 @@ func TestNewRejectsNonEmptyProjectWithoutInstallingTypedefs(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 
 	err := New(Env{Version: "v0.1.0"}, project)
 	if err == nil || !strings.Contains(err.Error(), "not empty") {
