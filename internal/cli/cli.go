@@ -163,7 +163,7 @@ func (a *App) exitCode(err error) int {
 }
 
 func (a *App) printHelp(w io.Writer) {
-	fmt.Fprintf(w, "%[1]s - A Luau runtime.\n\nUsage:\n  %[1]s [flags] <command> [arguments]\n  %[1]s <command> [arguments] [flags]\n  %[1]s <script.luau> [arguments]\n\nCommands:\n", a.env.Name)
+	fmt.Fprintf(w, "%[1]s - A Luau runtime.\n\nUsage:\n  %[1]s <command> [arguments] [flags]\n\nCommands:\n", a.env.Name)
 
 	cmds := append([]Command(nil), a.commands...)
 	sort.Slice(cmds, func(i, j int) bool { return cmds[i].Name() < cmds[j].Name() })

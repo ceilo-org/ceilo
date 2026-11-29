@@ -29,7 +29,7 @@ func TestHelpListsCommands(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("code = %d", code)
 	}
-	for _, name := range []string{"run", "help"} {
+	for _, name := range []string{"run", "new", "help"} {
 		if !strings.Contains(stdout, name) {
 			t.Errorf("help doesn't list %q:\n%s", name, stdout)
 		}
@@ -157,6 +157,13 @@ func TestOptionalValueFlagIsMarkedInHelp(t *testing.T) {
 func TestRunNeedsAScript(t *testing.T) {
 	if code, _, _ := invoke(t, "run"); code != 2 {
 		t.Errorf("code = %d, want 2", code)
+	}
+}
+
+func TestNewNeedsAProjectName(t *testing.T) {
+	code, _, stderr := invoke(t, "new")
+	if code != 2 || !strings.Contains(stderr, "exactly one project name") {
+		t.Errorf("got code %d and stderr %q", code, stderr)
 	}
 }
 

@@ -2,6 +2,5 @@
     "luau-lsp.fflags.enableNewSolver": true,
     "luau-lsp.sourcemap.enabled": false,
     "luau-lsp.platform.type": "standard",
-    "luau-lsp.fflags.enableByDefault": true,
-    "luau-lsp.server.baseLuaurc": ".ceilo/.luaurc"
+    "luau-lsp.fflags.enableByDefault": true
 }
