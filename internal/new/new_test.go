@@ -129,3 +129,62 @@ func TestNewRejectsNonEmptyProjectWithoutInstallingTypedefs(t *testing.T) {
 		t.Errorf("typedefs were installed despite project conflict, stat error = %v", err)
 	}
 }
+
+func TestNewAllowsToolchainManagerFiles(t *testing.T) {
+	tests := []struct {
+		name  string
+		files []string
+	}{
+		{name: "Rokit", files: []string{"rokit.toml"}},
+		{name: "Ember", files: []string{"ember.toml", "ember.lock", ".gitignore"}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			root := t.TempDir()
+			home := filepath.Join(root, "home")
+			project := filepath.Join(root, "project")
+			if err := os.Mkdir(project, 0o755); err != nil {
+				t.Fatal(err)
+			}
+			for _, name := range tt.files {
+				if err := os.WriteFile(filepath.Join(project, name), nil, 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			t.Setenv("HOME", home)
+			t.Setenv("USERPROFILE", home)
+
+			if err := New(Env{Version: "v0.1.0"}, project); err != nil {
+				t.Fatalf("New error = %v, want toolchain-managed project to be allowed", err)
+			}
+			if _, err := os.Stat(filepath.Join(project, ".ceilo", ".luaurc")); err != nil {
+				t.Errorf("project template was not copied: %v", err)
+			}
+		})
+	}
+}
+
+func TestNewRejectsBothToolchainManifests(t *testing.T) {
+	root := t.TempDir()
+	home := filepath.Join(root, "home")
+	project := filepath.Join(root, "project")
+	if err := os.Mkdir(project, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"rokit.toml", "ember.toml", "ember.lock", ".gitignore"} {
+		if err := os.WriteFile(filepath.Join(project, name), nil, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+
+	err := New(Env{Version: "v0.1.0"}, project)
+	if err == nil || !strings.Contains(err.Error(), "cannot contain both") {
+		t.Fatalf("New error = %v, want both manifests rejected", err)
+	}
+	if _, err := os.Stat(filepath.Join(home, ".ceilo")); !os.IsNotExist(err) {
+		t.Errorf("typedefs were installed despite project conflict, stat error = %v", err)
+	}
+}
