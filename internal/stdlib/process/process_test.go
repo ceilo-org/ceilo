@@ -108,7 +108,7 @@ func TestProcessModuleRunAndOptions(t *testing.T) {
 }
 
 func TestProcessTypedefCompiles(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "..", "..", "typedefs", "std", "process.luau"))
+	source, err := os.ReadFile(filepath.Join("..", "..", "new", "definitions", ".ceilo", "typedefs", "std", "process.luau"))
 	if err != nil {
 		t.Fatal(err)
 	}
